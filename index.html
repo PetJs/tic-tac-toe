@@ -3,37 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic-Tac-Toe</title>
+  <title>Tic Tac Toe — The Game Issue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="game">
-    <h1>Tic-Tac-Toe</h1>
+  <main class="bento">
+    <!-- Masthead -->
+    <header class="tile masthead">
+      <div class="meta">
+        <span class="label">Vol. 01</span>
+        <span class="label">The Game Issue</span>
+        <span class="label" id="round-label">Round 01</span>
+      </div>
+      <h1>Tic <em>Tac</em> Toe</h1>
+      <div class="dek-row">
+        <p class="dek">Two players. Nine squares. One straight line between glory and a draw.</p>
+        <p class="label">Pass &amp; play · No sign-in</p>
+      </div>
+    </header>
 
-    <div class="scoreboard">
-      <div class="score score-x"><span>X</span><strong id="score-x">0</strong></div>
-      <div class="score score-draw"><span>Draws</span><strong id="score-draw">0</strong></div>
-      <div class="score score-o"><span>O</span><strong id="score-o">0</strong></div>
-    </div>
+    <!-- Board -->
+    <section class="tile board-tile" aria-label="Game board">
+      <div id="board" class="board" data-turn="X">
+        <button class="cell" data-index="0" aria-label="Top left"></button>
+        <button class="cell" data-index="1" aria-label="Top centre"></button>
+        <button class="cell" data-index="2" aria-label="Top right"></button>
+        <button class="cell" data-index="3" aria-label="Middle left"></button>
+        <button class="cell" data-index="4" aria-label="Centre"></button>
+        <button class="cell" data-index="5" aria-label="Middle right"></button>
+        <button class="cell" data-index="6" aria-label="Bottom left"></button>
+        <button class="cell" data-index="7" aria-label="Bottom centre"></button>
+        <button class="cell" data-index="8" aria-label="Bottom right"></button>
+      </div>
+    </section>
 
-    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+    <!-- Turn -->
+    <section class="tile turn-tile">
+      <div id="turn-mark" class="turn-mark" aria-hidden="true">X</div>
+      <div class="turn-text">
+        <span class="label" id="turn-label">Now playing</span>
+        <p id="status" class="status" aria-live="polite">X to move.</p>
+      </div>
+    </section>
 
-    <div id="board" class="board" role="grid" aria-label="Tic-tac-toe board">
-      <button class="cell" data-index="0" aria-label="Cell 1"></button>
-      <button class="cell" data-index="1" aria-label="Cell 2"></button>
-      <button class="cell" data-index="2" aria-label="Cell 3"></button>
-      <button class="cell" data-index="3" aria-label="Cell 4"></button>
-      <button class="cell" data-index="4" aria-label="Cell 5"></button>
-      <button class="cell" data-index="5" aria-label="Cell 6"></button>
-      <button class="cell" data-index="6" aria-label="Cell 7"></button>
-      <button class="cell" data-index="7" aria-label="Cell 8"></button>
-      <button class="cell" data-index="8" aria-label="Cell 9"></button>
-    </div>
+    <!-- Scores -->
+    <section class="tile score-tile score-x">
+      <span class="label">Player X</span>
+      <strong id="score-x">0</strong>
+    </section>
+    <section class="tile score-tile score-o">
+      <span class="label">Player O</span>
+      <strong id="score-o">0</strong>
+    </section>
+    <section class="tile score-tile score-draw">
+      <span class="label">Draws</span>
+      <strong id="score-draw">0</strong>
+    </section>
 
-    <div class="controls">
-      <button id="restart" class="btn">New round</button>
-      <button id="reset" class="btn btn-secondary">Reset scores</button>
-    </div>
+    <!-- Controls -->
+    <section class="tile controls-tile">
+      <button id="restart" class="btn btn-primary">New round <span aria-hidden="true">→</span></button>
+      <button id="reset" class="btn btn-ghost">Reset scores</button>
+    </section>
+
+    <!-- Move log -->
+    <section class="tile log-tile">
+      <span class="label">The record</span>
+      <ol id="log" class="log"></ol>
+    </section>
   </main>
 
   <script src="script.js"></script>
