@@ -1,6 +1,6 @@
 # Tic-Tac-Toe
 
-A simple two-player tic-tac-toe game built with plain HTML, CSS and JavaScript. No sign-in, no build step, no dependencies.
+You against the computer, built with plain HTML, CSS and JavaScript. No sign-in, no build step, no dependencies.
 
 ## Play
 
@@ -8,8 +8,12 @@ Open `index.html` in any browser.
 
 ## Features
 
-- Two players take turns on the same device (X and O)
-- Highlights the winning line
-- Keeps score for X, O and draws
-- Alternates who goes first each round
-- "Reset scores" to start fresh
+- You play X, the CPU plays O
+- Three difficulty levels:
+  - **Easy**: mostly random moves
+  - **Normal**: wins when it can and blocks you, but can be tricked
+  - **Hard**: searches every possible game and can't be beaten
+- You and the CPU take turns going first each round
+- Highlights the winning line and keeps a record of every move
+- Keeps score for you, the CPU and draws
+- Works on phones and desktops

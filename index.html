@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic Tac Toe — The Game Issue</title>
+  <title>Tic Tac Toe — You vs. the Machine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,13 +18,20 @@
     <header class="tile masthead">
       <div class="meta">
         <span class="label">Vol. 01</span>
-        <span class="label">The Game Issue</span>
+        <span class="label">You vs. the Machine</span>
         <span class="label" id="round-label">Round 01</span>
       </div>
       <h1>Tic <em>Tac</em> Toe</h1>
       <div class="dek-row">
-        <p class="dek">Two players. Nine squares. One straight line between glory and a draw.</p>
-        <p class="label">Pass &amp; play · No sign-in</p>
+        <p class="dek">You play X. The computer plays O. Nine squares and one straight line between you and the win.</p>
+        <div class="difficulty">
+          <span class="label">Difficulty</span>
+          <div class="segmented" id="difficulty" role="group" aria-label="Difficulty">
+            <button type="button" data-level="easy" aria-pressed="false">Easy</button>
+            <button type="button" data-level="normal" aria-pressed="true">Normal</button>
+            <button type="button" data-level="hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -44,21 +51,21 @@
     </section>
 
     <!-- Turn -->
-    <section class="tile turn-tile">
+    <section class="tile turn-tile" id="turn-tile">
       <div id="turn-mark" class="turn-mark" aria-hidden="true">X</div>
       <div class="turn-text">
         <span class="label" id="turn-label">Now playing</span>
-        <p id="status" class="status" aria-live="polite">X to move.</p>
+        <p id="status" class="status" aria-live="polite">Your move.</p>
       </div>
     </section>
 
     <!-- Scores -->
     <section class="tile score-tile score-x">
-      <span class="label">Player X</span>
+      <span class="label">You · X</span>
       <strong id="score-x">0</strong>
     </section>
     <section class="tile score-tile score-o">
-      <span class="label">Player O</span>
+      <span class="label">CPU · O</span>
       <strong id="score-o">0</strong>
     </section>
     <section class="tile score-tile score-draw">
